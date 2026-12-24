@@ -1,143 +1,38 @@
-Waqar Ali | Full-Stack Engineer, Backend and SaaS
-Waqar Ali
-Work
-Skills
-Experience
-Contact
-BACKEND · MULTI-TENANT SAAS · PAYMENTS
-Waqar Ali
-I build the backend that businesses actually run on: tenants, payments, queues, integrations.
-I am lead engineer on Kurumera, a multi-tenant e-commerce SaaS with real stores and paying customers. My work covers the backend, database, payments, background jobs and integrations.
-waqargit27@gmail.com
-LinkedIn
-Kurumera architecture diagram
-Shoppers and merchants use Next.js storefronts and the admin app. These call a Django and Django REST Framework API, which connects to PostgreSQL through PgBouncer, runs background jobs with Celery and Redis, and talks to outside services such as Stripe, JazzCash, Daraz, WhatsApp and Meta.
-Shoppers and merchants
-many stores, one platform
-Next.js admin and storefronts
-React · TypeScript
-Django / DRF API
-tenant checks on every request
-PostgreSQL
-via PgBouncer
-Celery + Redis
-113 tasks · 71 jobs
-Integrations
-20+ services
-Stripe · JazzCash · Daraz · WhatsApp · Meta
-290 models · 220 tenant-scoped · 1,204 routes
-Kurumera architecture, simplified. One shared database, with each store kept separate.
-290
-database models in the Kurumera schema
-1,204
-backend routes across the platform
-20+
-third-party integrations in production
-10,000+
-automated tests covering the backend
-01
-Selected work
-Kurumera
-MULTI-TENANT E-COMMERCE SAAS
-kurumera.com
-In production · paying customers
-Kurumera lets independent businesses run their catalogue, orders, payments, shipping and customers on one platform. Lead engineer on the platform; wrote about 84% of the backend commits. My areas are the architecture, backend, database design, payments, shipping, CRM, integrations and the admin app.
-Stack: Python · Django/DRF · Celery · PostgreSQL · Redis · Next.js · React · TypeScript
-Read the case study
-Hide the case study
-Many businesses share one platform and one database. The main rule is simple: one store must never see or change another store's data. The platform also depends on outside services for payments, shipping, the Daraz marketplace, WhatsApp and Meta. When one of those services is down, checkout still has to work.
-290database models, 220 of them tenant-scoped
-1,204backend routes serving the platform
-113 + 71background tasks and scheduled jobs
-20+third-party integrations in production
-10,000+automated tests, mostly around orders and payments
-Livereal stores, paying customers, daily orders
-Two problems worth talking about
-No overselling when two customers buy the last item
-PROBLEM
-Two shoppers can reach checkout at the same moment for the last unit in stock. If both orders go through, the merchant has sold something they do not have.
-BUILT
-Stock is reserved inside the checkout transaction with row locks and a conditional stock update that only succeeds when enough stock remains. The second checkout fails cleanly with an out-of-stock message.
-RESULT
-Concurrent checkouts cannot oversell. Merchants can trust the stock numbers they see in the admin.
-No data leaking between stores
-PROBLEM
-Every store shares the same tables. One missing filter in one screen could show a merchant another store's orders or customers.
-BUILT
-Each request resolves its store first through tenant middleware. Queries on the 220 tenant-owned models are scoped to that store at the data layer, and an automated tenant-safety check flags code that reads tenant data without scoping.
-RESULT
-Isolation holds even when a screen forgets a filter. The check runs before code ships, so leaks get caught in review.
-Scope
-MY SCOPEWhat I built
-Architecture, backend and database design for the multi-tenant platform
-Payments: Stripe and JazzCash checkout, subscription billing and credits
-Shipping integrations and the fulfilment flow
-E-commerce CRM, usage credits and custom domains
-Integrations: Daraz, WhatsApp Cloud API, Meta platforms
-Admin app in Next.js, about 91% of its commits
-NOT MINEWhere my scope ends
-Storefront creation was not my part. Merchant shop themes and the storefront builder were built by others on the team.
-Integrations in production
-Stripe
-JazzCash
-Daraz marketplace
-WhatsApp Cloud API
-Meta: Facebook · Instagram · Threads
-OpenAI
-Shipping and courier APIs
-Email delivery
-Custom domains
-FinCoach
-AI FINANCE APP
-Personal project
-Log expenses by voice. OpenAI Whisper transcribes the speech, the app turns it into an expense, and a rule-based engine gives the money advice. Rules are easier to test than model output, so the advice side stays deterministic.
-Stack: Next.js · Node.js · PostgreSQL · OpenAI Whisper API · JWT
-Watcher
-AUTOMATION AND MONITORING
-Personal project
-Website monitoring that runs in the background. Checks go into a Redis queue through BullMQ, Playwright workers run them, and failures retry with backoff. The workers scale separately from the API.
-Stack: Node.js · Playwright · Redis · BullMQ
-TaskFlow
-PROJECT MANAGEMENT SAAS
-Personal project
-A Jira-style app with projects, boards and tasks. It has Stripe subscription billing and plan limits, and I built it to learn the full SaaS shape from signup to paid plan.
-Stack: Next.js 14 · PostgreSQL · Prisma · NextAuth · Stripe
-02
-Skills
-BackendWhere most of my production work sits.
-Python · Django · Django REST Framework · Celery · multi-tenancy and tenant isolation · REST API design · auth and RBAC (JWT, sessions) · webhooks and payment reconciliation · Node.js · Express.js · TypeScript
-FrontendAdmin apps, dashboards and product screens.
-React · Next.js (App Router) · TypeScript · Tailwind CSS · TanStack Query · Zustand · Redux Toolkit · React Hook Form · Zod · Vue
-Data and infrastructureThe parts that decide whether a SaaS stays correct.
-PostgreSQL · PgBouncer · database design and modelling · Redis (caching, rate limiting, queues) · Celery and BullMQ · Prisma · MongoDB · Docker · AWS EC2 and S3 · Linux deployment
-Integrations and AI20+ running in production on Kurumera.
-Stripe · JazzCash · Daraz API · WhatsApp Cloud API · Meta APIs · OpenAI APIs (including Whisper) · Playwright automation · Resend
-Currently learningStudying these now. I will say so plainly in an interview.
-System design · distributed systems · advanced PostgreSQL · RAG systems · AI agents and automation · testing and reliability
-03
-Experience
-Jul 2025 to PresentFull-Stack Engineer
-North Rays (Private Limited)
-Lead engineer on Kurumera, the multi-tenant e-commerce SaaS above. I wrote about 84% of the backend commits and about 91% of the admin app. The work covers architecture, database design, payments, shipping, CRM, integrations, billing and credits, and production deploys.
-Dec 2024 to Jun 2025Full-Stack Developer
-AAM Tech Hub
-Built frontend and backend features with React, Next.js and Node.js APIs over relational databases, shipping with a team during my final semester.
-Sep to Nov 2024Developer
-Zain Clouds
-First professional role, building production web features.
-EDUCATION · 2025
-BS Information Technology, CGPA 3.82
-Muhammad Nawaz Sharif University of Agriculture, Multan. Graduated June 2025, top 5% of the cohort. Final-year project: a URL shortening and link-tracking system for digital marketing.
-Looking for an engineer for your backend and SaaS platform?
-That is the work I do every day: multi-tenancy, payments, queues and integrations, running in production for paying customers. Email reaches me fastest.
-Email
-waqargit27@gmail.com
-Copy
-Phone
-+92 301 045 0178
-Copy
-LinkedIn
-linkedin.com/in/waqar-ali27031916
-Copy
-© 2026 Waqar Ali
-Selected work  ·  Skills  ·  Experience  ·  Contact
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Waqar Ali — Full-Stack Engineer building production SaaS, multi-tenant platforms, payments and integrations.">
+<meta name="theme-color" content="#f7f8f5">
+<title>Waqar Ali | Full-Stack Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f8f5;--paper:#fff;--ink:#17211b;--muted:#56645b;--line:#dce3dc;--green:#176b45;--soft:#e9f1eb;--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif;--serif:"Newsreader",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}a{color:var(--green);text-underline-offset:4px}.wrap{width:min(1080px,calc(100% - 44px));margin:auto}.nav{position:sticky;top:0;z-index:5;background:#f7f8f5ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.navin{min-height:66px;display:flex;align-items:center;gap:24px}.brand{font:600 23px var(--serif);color:var(--ink);text-decoration:none}.links{margin-left:auto;display:flex;gap:22px;align-items:center}.links a{text-decoration:none;color:var(--muted);font-size:14px}.links a:hover{color:var(--green)}.links .cta,.btn{background:var(--green);color:white;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}.hero{padding:78px 0 30px;display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}.eyebrow,.mono{font:500 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--green)}h1,h2,h3,p{margin-top:0}h1{font:600 clamp(54px,8vw,88px)/.98 var(--serif);letter-spacing:-.04em;margin:16px 0 22px}.lead{font:500 clamp(24px,3vw,34px)/1.25 var(--serif);max-width:620px}.lead em{color:var(--green)}.intro{color:var(--muted);max-width:600px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn.secondary{background:var(--paper);color:var(--ink);border:1px solid var(--line)}.diagram{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 12px 35px #15251a0a}.diagram h3{font:600 23px var(--serif);margin-bottom:6px}.diagram p{color:var(--muted);font-size:14px}.flow{display:grid;gap:9px;margin:20px 0}.node{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fbfcfa;font-size:13px}.node b{display:block}.node.core{background:var(--soft);border-color:#b8d0bf}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:44px 0 0}.stat{padding:22px 16px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat strong{font:600 clamp(30px,4vw,46px)/1 var(--serif);display:block}.stat span{font-size:13px;color:var(--muted)}section{padding:76px 0 0}.sectionhead{display:flex;align-items:baseline;gap:15px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px}.sectionhead h2{font:600 39px/1.1 var(--serif);margin:0}.project,.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:28px}.projecttop{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.project h3,.card h3{font:600 30px var(--serif);margin:0}.tag{font:500 11px var(--mono);color:var(--muted);letter-spacing:.05em}.live{display:inline-block;background:var(--green);color:white;border-radius:20px;padding:5px 10px;font-size:12px;margin:10px 0}.project p,.card p,.job p{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.metric{background:var(--bg);padding:14px;border-radius:8px}.metric b{display:block;font:600 24px var(--serif)}.metric span{font-size:12px;color:var(--muted)}.detail{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}.detail h4{margin:0 0 8px}.detail ul{padding-left:19px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.card h3{font-size:25px}.card .tag{margin:8px 0 12px}.stack{font:12px/1.8 var(--mono);color:var(--muted)}.skills{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}.skill{padding:18px 0;border-bottom:1px solid var(--line)}.skill h3{font-size:17px;margin-bottom:5px}.skill p{color:var(--muted);margin:0}.job{display:grid;grid-template-columns:210px 1fr;gap:25px;padding:22px 0;border-bottom:1px solid var(--line)}.when{font:12px var(--mono);color:var(--green)}.when b{display:block;color:var(--ink);font:600 15px var(--sans);margin-top:7px}.job h3{font:600 23px var(--serif);margin:0 0 6px}.job p{margin:0}.contact{margin:80px 0 0;background:#14251b;color:#f5f8f4;border-radius:15px;padding:38px}.contact h2{font:600 clamp(30px,4vw,42px)/1.1 var(--serif);max-width:650px}.contact p{color:#c4d1c7;max-width:620px}.contact a{color:#9fe0b8}.contactgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}.contactgrid span{display:block;color:#aabbb0;font:11px var(--mono);text-transform:uppercase}.contactgrid a{font-size:14px;overflow-wrap:anywhere}footer{padding:25px 0 35px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px}footer a{color:var(--muted)}
+@media(max-width:760px){.wrap{width:min(100% - 32px,600px)}.links{gap:12px}.links a{font-size:12px}.links a:nth-child(2),.links a:nth-child(3){display:none}.hero{grid-template-columns:1fr;padding-top:52px;gap:28px}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.stat:nth-child(3){padding-left:0}.cards{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:8px}.contact{padding:27px 22px}.contactgrid{grid-template-columns:1fr}section{padding-top:58px}.sectionhead h2{font-size:33px}.project{padding:22px}.metrics{grid-template-columns:1fr 1fr 1fr}.diagram{padding:18px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap navin"><a class="brand" href="#">Waqar Ali</a><nav class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a class="cta" href="#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div><p class="eyebrow">Backend · Multi-tenant SaaS · Payments</p><h1>Waqar Ali</h1><p class="lead">I build the backend that businesses <em>actually run on.</em></p><p class="intro">I am lead engineer on Kurumera, a multi-tenant e-commerce SaaS with real stores and paying customers. My work covers backend, database, payments, background jobs and integrations.</p><div class="actions"><a class="btn" href="mailto:waqargit27@gmail.com">Email me</a><a class="btn secondary" href="https://www.linkedin.com/in/waqar-ali27031916" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
+<aside class="diagram"><h3>Kurumera architecture</h3><p>One shared platform, with each store's data kept separate.</p><div class="flow"><div class="node"><b>Shoppers and merchants</b>Many stores · one platform</div><div class="node"><b>Next.js admin and storefronts</b>React · TypeScript</div><div class="node core"><b>Django / DRF API</b>Tenant checks on every request</div><div class="node"><b>PostgreSQL via PgBouncer</b>Celery + Redis · background work</div><div class="node"><b>20+ integrations</b>Stripe · JazzCash · Daraz · WhatsApp · Meta</div></div><p class="mono">Production SaaS · Paying customers · Daily orders</p></aside>
+</section>
+<div class="stats"><div class="stat"><strong>290</strong><span>database models</span></div><div class="stat"><strong>1,204</strong><span>backend routes</span></div><div class="stat"><strong>20+</strong><span>production integrations</span></div><div class="stat"><strong>10k+</strong><span>automated backend tests</span></div></div>
+<section id="work"><div class="sectionhead"><span class="mono">01</span><h2>Selected work</h2></div>
+<article class="project"><div class="projecttop"><div><span class="tag">MULTI-TENANT E-COMMERCE SAAS</span><h3>Kurumera</h3><a href="https://kurumera.com" target="_blank" rel="noopener">kurumera.com ↗</a></div><span class="live">● In production</span></div><p>Independent businesses run their catalogue, orders, payments, shipping and customers on one platform. Lead engineer on the platform; wrote about 84% of backend commits. My areas include architecture, backend, database design, payments, shipping, CRM, integrations and the admin app.</p><p class="stack">Python · Django/DRF · Celery · PostgreSQL · Redis · Next.js · React · TypeScript</p><div class="metrics"><div class="metric"><b>290</b><span>models, 220 tenant-scoped</span></div><div class="metric"><b>1,204</b><span>backend routes</span></div><div class="metric"><b>113 + 71</b><span>tasks and scheduled jobs</span></div></div><div class="detail"><h4>Two engineering problems I solved</h4><ul><li><b>No overselling:</b> stock is reserved inside checkout transactions using row locks and conditional updates, so concurrent purchases cannot sell the last unit twice.</li><li><b>Tenant isolation:</b> request middleware resolves the store and tenant-owned queries are scoped at the data layer. Automated checks flag unsafe tenant data access before code ships.</li></ul><h4>My scope</h4><ul><li>Architecture, backend and database design for the multi-tenant platform.</li><li>Stripe and JazzCash checkout, subscription billing, credits and shipping integrations.</li><li>CRM, custom domains, Daraz, WhatsApp Cloud API and Meta integrations.</li><li>Next.js admin app, about 91% of its commits. Storefront themes and builder were built by other team members.</li></ul></div></article>
+<div class="cards"><article class="card"><h3>FinCoach</h3><div class="tag">AI FINANCE APP · PERSONAL PROJECT</div><p>Log expenses by voice. Whisper transcribes speech and a deterministic, rule-based engine generates financial guidance.</p><p class="stack">Next.js · Node.js · PostgreSQL · OpenAI Whisper · JWT</p></article><article class="card"><h3>Watcher</h3><div class="tag">AUTOMATION · PERSONAL PROJECT</div><p>Website monitoring with background browser workers, configurable checks, retries and queue-based execution.</p><p class="stack">Next.js · Node.js · Playwright · Redis · BullMQ</p></article><article class="card"><h3>TaskFlow</h3><div class="tag">PROJECT MANAGEMENT SAAS</div><p>A Jira-style project and task manager with Stripe subscription billing and plan limits.</p><p class="stack">Next.js 14 · PostgreSQL · Prisma · NextAuth · Stripe</p></article></div></section>
+<section id="skills"><div class="sectionhead"><span class="mono">02</span><h2>Skills</h2></div><div class="skills"><div class="skill"><h3>Backend</h3><p>Python · Django · Django REST Framework · Celery · multi-tenancy · tenant isolation · REST API design · auth and RBAC · JWT · sessions · webhooks · payment reconciliation · Node.js · Express · TypeScript</p></div><div class="skill"><h3>Frontend</h3><p>React · Next.js App Router · TypeScript · Tailwind CSS · TanStack Query · Zustand · Redux Toolkit · React Hook Form · Zod · Vue</p></div><div class="skill"><h3>Data and infrastructure</h3><p>PostgreSQL · PgBouncer · database modelling · Redis · Celery · BullMQ · Prisma · MongoDB · Docker · AWS EC2 and S3 · Linux</p></div><div class="skill"><h3>Integrations and AI</h3><p>Stripe · JazzCash · Daraz API · WhatsApp Cloud API · Meta APIs · OpenAI APIs · Whisper · Playwright · Resend</p></div><div class="skill"><h3>Currently learning</h3><p>System design · distributed systems · advanced PostgreSQL · RAG systems · AI agents · testing and reliability</p></div></div></section>
+<section id="experience"><div class="sectionhead"><span class="mono">03</span><h2>Experience</h2></div>
+<div class="job"><div class="when">Jul 2025 – Present<b>Full-Stack Engineer</b></div><div><h3>North Rays (Private Limited)</h3><p>Lead engineer on Kurumera, a multi-tenant e-commerce SaaS. Wrote about 84% of backend commits and about 91% of the admin app. Work spans architecture, database design, payments, shipping, CRM, integrations, billing, credits and production deployments.</p></div></div>
+<div class="job"><div class="when">Dec 2024 – Jun 2025<b>Full-Stack Developer</b></div><div><h3>AAM Tech Hub</h3><p>Built frontend and backend features with React, Next.js and Node.js APIs over relational databases, shipping with a team during my final semester.</p></div></div>
+<div class="job"><div class="when">Sep – Nov 2024<b>Developer</b></div><div><h3>Zain Clouds</h3><p>First professional role, building production web features.</p></div></div>
+<div class="job"><div class="when">EDUCATION · 2025</div><div><h3>BS Information Technology · CGPA 3.82</h3><p>Muhammad Nawaz Sharif University of Agriculture, Multan. Graduated June 2025, top 5% of the cohort. Final-year project: URL shortening and link tracking for digital marketing.</p></div></div></section>
+<div class="contact" id="contact"><h2>Looking for an engineer for your backend and SaaS platform?</h2><p>That is the work I do every day: multi-tenancy, payments, queues and integrations, running in production for paying customers. Email reaches me fastest.</p><div class="contactgrid"><div><span>Email</span><a href="mailto:waqargit27@gmail.com">waqargit27@gmail.com</a></div><div><span>Phone</span><a href="tel:+923010450178">+92 301 045 0178</a></div><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/waqar-ali27031916" target="_blank" rel="noopener">linkedin.com/in/waqar-ali27031916 ↗</a></div></div></div>
+<footer><span>© <span id="year"></span> Waqar Ali</span><span><a href="#work">Work</a> · <a href="#skills">Skills</a> · <a href="#experience">Experience</a></span></footer>
+</main><script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body></html>
