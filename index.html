@@ -917,18 +917,6 @@ html[data-theme="light"] .wf-chips li.hot{background:rgba(200,245,66,.35)}
 .case-proof .case-proof-tag{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--lime-bg);display:block;margin-bottom:16px}
 /* offscreen motion is paused by script (see end of body) */
 .anim-paused,.anim-paused *,.anim-paused *::before,.anim-paused *::after{animation-play-state:paused!important}
-
-/* ===== portrait photo: hero name + contact ===== */
-.hero-name{display:flex;align-items:center;gap:clamp(20px,3.5vw,44px)}
-.hero-photo{flex:none;width:clamp(88px,11vw,148px);height:clamp(88px,11vw,148px);border-radius:50%;object-fit:cover;object-position:center 22%;border:3px solid var(--lime-bg);box-shadow:0 18px 44px rgba(0,0,0,.35);animation:photoIn .7s cubic-bezier(.22,1,.36,1) .3s backwards}
-@keyframes photoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
-@media(max-width:480px){.hero-name{gap:16px}.hero-photo{width:72px;height:72px;border-width:2.5px}}
-@media(max-width:360px){.hero-name{gap:12px}.hero-photo{width:60px;height:60px}}
-.contact-person{display:flex;align-items:center;gap:16px;margin-top:30px}
-.contact-person img{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2.5px solid var(--lime-bg);box-shadow:0 12px 30px rgba(0,0,0,.28)}
-.contact-person b{display:block;font-size:19px;line-height:1.25;letter-spacing:-.01em}
-.contact-person span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
-@media(prefers-reduced-motion:reduce){.hero-photo{animation:none!important}}
 </style>
 </head>
 <body>
@@ -958,7 +946,7 @@ html[data-theme="light"] .wf-chips li.hot{background:rgba(200,245,66,.35)}
 </div><div class="nav-backdrop" aria-hidden="true"></div></header>
 <main id="top" data-view="home">
 <div class="hero"><div class="wrap">
-<div class="hero-name"><h1 aria-label="Waqar Ali"><span class="row"><span>Waqar</span></span><span class="row"><span><span class="outline">Ali</span></span></span></h1><img class="hero-photo" src="assets/image_0.jpg" alt="Portrait of Waqar Ali" width="340" height="340" fetchpriority="high" /></div>
+<h1 aria-label="Waqar Ali"><span class="row"><span>Waqar</span></span><span class="row"><span><span class="outline">Ali</span></span></span></h1>
 <div class="hero-grid">
 <div>
 <p class="hero-statement">I build the <span class="serif">backend</span> businesses actually run on.</p>
@@ -1495,7 +1483,6 @@ html[data-theme="light"] .wf-chips li.hot{background:rgba(200,245,66,.35)}
 <span class="sec-tag">Contact</span>
 <h1 class="page-title" style="text-transform:none">Tell me what you&rsquo;re <span class="serif">building</span>.</h1>
 <p class="page-sub">Hiring for a backend or full-stack role, or need help with a SaaS product? Send a message. I read every one.</p>
-<div class="contact-person"><img src="assets/image_0.jpg" alt="" width="340" height="340" loading="lazy" /><div><b>Waqar Ali</b><span>Full-Stack Engineer</span></div></div>
 </div>
 <div class="contact-details">
 <dl class="avail">
