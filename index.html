@@ -1,1 +1,143 @@
-<!-- permission check -->
+Waqar Ali | Full-Stack Engineer, Backend and SaaS
+Waqar Ali
+Work
+Skills
+Experience
+Contact
+BACKEND · MULTI-TENANT SAAS · PAYMENTS
+Waqar Ali
+I build the backend that businesses actually run on: tenants, payments, queues, integrations.
+I am lead engineer on Kurumera, a multi-tenant e-commerce SaaS with real stores and paying customers. My work covers the backend, database, payments, background jobs and integrations.
+waqargit27@gmail.com
+LinkedIn
+Kurumera architecture diagram
+Shoppers and merchants use Next.js storefronts and the admin app. These call a Django and Django REST Framework API, which connects to PostgreSQL through PgBouncer, runs background jobs with Celery and Redis, and talks to outside services such as Stripe, JazzCash, Daraz, WhatsApp and Meta.
+Shoppers and merchants
+many stores, one platform
+Next.js admin and storefronts
+React · TypeScript
+Django / DRF API
+tenant checks on every request
+PostgreSQL
+via PgBouncer
+Celery + Redis
+113 tasks · 71 jobs
+Integrations
+20+ services
+Stripe · JazzCash · Daraz · WhatsApp · Meta
+290 models · 220 tenant-scoped · 1,204 routes
+Kurumera architecture, simplified. One shared database, with each store kept separate.
+290
+database models in the Kurumera schema
+1,204
+backend routes across the platform
+20+
+third-party integrations in production
+10,000+
+automated tests covering the backend
+01
+Selected work
+Kurumera
+MULTI-TENANT E-COMMERCE SAAS
+kurumera.com
+In production · paying customers
+Kurumera lets independent businesses run their catalogue, orders, payments, shipping and customers on one platform. Lead engineer on the platform; wrote about 84% of the backend commits. My areas are the architecture, backend, database design, payments, shipping, CRM, integrations and the admin app.
+Stack: Python · Django/DRF · Celery · PostgreSQL · Redis · Next.js · React · TypeScript
+Read the case study
+Hide the case study
+Many businesses share one platform and one database. The main rule is simple: one store must never see or change another store's data. The platform also depends on outside services for payments, shipping, the Daraz marketplace, WhatsApp and Meta. When one of those services is down, checkout still has to work.
+290database models, 220 of them tenant-scoped
+1,204backend routes serving the platform
+113 + 71background tasks and scheduled jobs
+20+third-party integrations in production
+10,000+automated tests, mostly around orders and payments
+Livereal stores, paying customers, daily orders
+Two problems worth talking about
+No overselling when two customers buy the last item
+PROBLEM
+Two shoppers can reach checkout at the same moment for the last unit in stock. If both orders go through, the merchant has sold something they do not have.
+BUILT
+Stock is reserved inside the checkout transaction with row locks and a conditional stock update that only succeeds when enough stock remains. The second checkout fails cleanly with an out-of-stock message.
+RESULT
+Concurrent checkouts cannot oversell. Merchants can trust the stock numbers they see in the admin.
+No data leaking between stores
+PROBLEM
+Every store shares the same tables. One missing filter in one screen could show a merchant another store's orders or customers.
+BUILT
+Each request resolves its store first through tenant middleware. Queries on the 220 tenant-owned models are scoped to that store at the data layer, and an automated tenant-safety check flags code that reads tenant data without scoping.
+RESULT
+Isolation holds even when a screen forgets a filter. The check runs before code ships, so leaks get caught in review.
+Scope
+MY SCOPEWhat I built
+Architecture, backend and database design for the multi-tenant platform
+Payments: Stripe and JazzCash checkout, subscription billing and credits
+Shipping integrations and the fulfilment flow
+E-commerce CRM, usage credits and custom domains
+Integrations: Daraz, WhatsApp Cloud API, Meta platforms
+Admin app in Next.js, about 91% of its commits
+NOT MINEWhere my scope ends
+Storefront creation was not my part. Merchant shop themes and the storefront builder were built by others on the team.
+Integrations in production
+Stripe
+JazzCash
+Daraz marketplace
+WhatsApp Cloud API
+Meta: Facebook · Instagram · Threads
+OpenAI
+Shipping and courier APIs
+Email delivery
+Custom domains
+FinCoach
+AI FINANCE APP
+Personal project
+Log expenses by voice. OpenAI Whisper transcribes the speech, the app turns it into an expense, and a rule-based engine gives the money advice. Rules are easier to test than model output, so the advice side stays deterministic.
+Stack: Next.js · Node.js · PostgreSQL · OpenAI Whisper API · JWT
+Watcher
+AUTOMATION AND MONITORING
+Personal project
+Website monitoring that runs in the background. Checks go into a Redis queue through BullMQ, Playwright workers run them, and failures retry with backoff. The workers scale separately from the API.
+Stack: Node.js · Playwright · Redis · BullMQ
+TaskFlow
+PROJECT MANAGEMENT SAAS
+Personal project
+A Jira-style app with projects, boards and tasks. It has Stripe subscription billing and plan limits, and I built it to learn the full SaaS shape from signup to paid plan.
+Stack: Next.js 14 · PostgreSQL · Prisma · NextAuth · Stripe
+02
+Skills
+BackendWhere most of my production work sits.
+Python · Django · Django REST Framework · Celery · multi-tenancy and tenant isolation · REST API design · auth and RBAC (JWT, sessions) · webhooks and payment reconciliation · Node.js · Express.js · TypeScript
+FrontendAdmin apps, dashboards and product screens.
+React · Next.js (App Router) · TypeScript · Tailwind CSS · TanStack Query · Zustand · Redux Toolkit · React Hook Form · Zod · Vue
+Data and infrastructureThe parts that decide whether a SaaS stays correct.
+PostgreSQL · PgBouncer · database design and modelling · Redis (caching, rate limiting, queues) · Celery and BullMQ · Prisma · MongoDB · Docker · AWS EC2 and S3 · Linux deployment
+Integrations and AI20+ running in production on Kurumera.
+Stripe · JazzCash · Daraz API · WhatsApp Cloud API · Meta APIs · OpenAI APIs (including Whisper) · Playwright automation · Resend
+Currently learningStudying these now. I will say so plainly in an interview.
+System design · distributed systems · advanced PostgreSQL · RAG systems · AI agents and automation · testing and reliability
+03
+Experience
+Jul 2025 to PresentFull-Stack Engineer
+North Rays (Private Limited)
+Lead engineer on Kurumera, the multi-tenant e-commerce SaaS above. I wrote about 84% of the backend commits and about 91% of the admin app. The work covers architecture, database design, payments, shipping, CRM, integrations, billing and credits, and production deploys.
+Dec 2024 to Jun 2025Full-Stack Developer
+AAM Tech Hub
+Built frontend and backend features with React, Next.js and Node.js APIs over relational databases, shipping with a team during my final semester.
+Sep to Nov 2024Developer
+Zain Clouds
+First professional role, building production web features.
+EDUCATION · 2025
+BS Information Technology, CGPA 3.82
+Muhammad Nawaz Sharif University of Agriculture, Multan. Graduated June 2025, top 5% of the cohort. Final-year project: a URL shortening and link-tracking system for digital marketing.
+Looking for an engineer for your backend and SaaS platform?
+That is the work I do every day: multi-tenancy, payments, queues and integrations, running in production for paying customers. Email reaches me fastest.
+Email
+waqargit27@gmail.com
+Copy
+Phone
++92 301 045 0178
+Copy
+LinkedIn
+linkedin.com/in/waqar-ali27031916
+Copy
+© 2026 Waqar Ali
+Selected work  ·  Skills  ·  Experience  ·  Contact
